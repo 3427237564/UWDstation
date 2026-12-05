@@ -122,7 +122,7 @@ export function renderSidebar(state) {
   const visitorGroup = !admin
     ? `<div class="side-admin-group">
         <div class="side-group-label"><span>访客协作</span><span>CONTRIBUTE</span></div>
-        <a class="side-link ${route.name === 'submit' ? 'is-active' : ''}" href="#/submit" data-nav>
+        <a class="side-link ${route.name === 'submit' ? 'is-active' : ''}" href="/submit/" data-nav>
           <span class="side-code">C1</span>
           <span class="side-link-text">提交记述</span>
           <span class="side-count">+</span>
@@ -224,7 +224,7 @@ export function renderHome(state) {
               ? `<a class="button primary" href="#/admin/review" data-nav>进入审核队列 ${pending ? `· ${formatNumber(pending)} 待审` : ''}</a>
                  <a class="button" href="#/admin/library" data-nav>管理馆藏</a>`
               : `<a class="button primary" href="#/section/intro" data-nav>自基本简介开始 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-                 <a class="button" href="#/submit" data-nav>提交我的记述</a>`
+                 <a class="button" href="/submit/" data-nav>提交我的记述</a>`
           }
         </div>
       </div>
@@ -399,7 +399,7 @@ export function renderSection(state, categoryId) {
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-archive"></use></svg>
             <h3>这一格档案柜还是空的</h3>
             <p>${admin ? '你可以从权限中枢新建立档，或等待访客记述通过审核。' : '等待第一份记述被边界承认。'}</p>
-            ${admin ? '<button class="button small ghost-gold" type="button" data-admin-action="create">新建立档</button>' : '<a class="button small" href="#/submit" data-nav>提交一份记述</a>'}
+            ${admin ? '<button class="button small ghost-gold" type="button" data-admin-action="create">新建立档</button>' : '<a class="button small" href="/submit/" data-nav>提交一份记述</a>'}
           </div>`
     }
 
@@ -755,7 +755,7 @@ export function renderSubmissions(state) {
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"></use></svg>
             <h3>你的档案夹还是空的</h3>
             <p>每个人的梦里都有一些不应该被独自记住的部分。把它们留在这里。</p>
-            <a class="button primary small" href="#/submit" data-nav>提交第一份记述</a>
+            <a class="button primary small" href="/submit/" data-nav>提交第一份记述</a>
           </div>`
     }
 

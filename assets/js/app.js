@@ -379,6 +379,12 @@ function parseRoute() {
 function renderRoute({ scroll = true } = {}) {
   if (!state.session || !state.api) return;
 
+  // 旧的站内投稿路由统一跳到共享投稿页，避免写入浏览器 localStorage。
+  if (window.location.hash === '#/submit' || window.location.hash.startsWith('#/submit?')) {
+    window.location.replace('/submit/');
+    return;
+  }
+
   const route = parseRoute();
   let documentForRoute = null;
   let pageTitle = '档案库';
