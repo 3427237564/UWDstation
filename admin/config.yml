@@ -15,7 +15,7 @@ backend:
   name: github
   repo: 3427237564/UWDstation
   branch: main
-  base_url: https://decap-oauth.example.workers.dev  # ← 部署 Worker 后把 example 换成你的子域
+  base_url: https://auth.uwdstation.ccwu.cc
 
 locale: zh_Hans
 
