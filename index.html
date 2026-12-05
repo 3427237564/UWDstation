@@ -1,111 +1,379 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Decap CMS 示例站点</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f7f7f5;
-        --card: #ffffff;
-        --text: #1f2328;
-        --muted: #6b7280;
-        --accent: #0b6b5e;
-        --border: #e5e7eb;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0f1115;
-          --card: #171a21;
-          --text: #e8eaed;
-          --muted: #9aa3af;
-          --accent: #4fd1c5;
-          --border: #262b35;
-        }
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 32px 20px;
-        background: radial-gradient(1200px 600px at 20% 0%, color-mix(in srgb, var(--accent) 10%, var(--bg)) 0%, var(--bg) 60%);
-        color: var(--text);
-        font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-      }
-      main {
-        width: min(760px, 100%);
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 36px 34px;
-        box-shadow: 0 24px 80px rgb(0 0 0 / 8%);
-      }
-      h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
-      .lead { margin: 0 0 28px; color: var(--muted); line-height: 1.7; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-      .card {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 18px;
-        background: color-mix(in srgb, var(--card) 82%, var(--bg));
-      }
-      .card h2 { margin: 0 0 8px; font-size: 16px; }
-      .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
-      a.button {
-        display: inline-block;
-        padding: 9px 16px;
-        border-radius: 9px;
-        background: var(--accent);
-        color: #fff;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-      }
-      @media (prefers-color-scheme: dark) { a.button { color: #06231f; } }
-      code {
-        padding: 2px 6px;
-        border-radius: 6px;
-        background: color-mix(in srgb, var(--accent) 12%, transparent);
-        font-family: ui-monospace, Consolas, monospace;
-        font-size: 0.92em;
-      }
-      ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
-      footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Decap CMS 示例站点</h1>
-      <p class="lead">
-        这是一个最小可运行的 Decap CMS 项目：内容用 Markdown 存放，后台是单页管理界面，本地编辑通过
-        <code>decap-server</code> 直接读写仓库文件。
-      </p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="全球梦境联盟档案库站点·公开镜像。一份关于梦境边界、代行者与梦产物的虚构档案。">
+  <meta name="uwd-api-base" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="全球梦境联盟档案库站点 · UWD ARCHIVE">
+  <meta property="og:description" content="梦是唯一的边境，而我们负责记住它。一份关于梦境边界、代行者与梦产物的内部档案。">
+  <meta property="og:url" content="https://uwdstation.ccwu.cc/">
+  <link rel="canonical" href="https://uwdstation.ccwu.cc/">
+  <title>全球梦境联盟档案库站点 · UWD ARCHIVE</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <div class="grain" aria-hidden="true"></div>
 
-      <div class="grid">
-        <section class="card">
-          <h2>内容管理</h2>
-          <p>打开 Decap CMS 后台，新建或编辑文章。</p>
-          <a class="button" href="/admin/">进入 /admin/</a>
-        </section>
-        <section class="card">
-          <h2>本地怎么用</h2>
-          <p>在项目目录运行下面的命令，然后访问 <code>http://localhost:5173/admin/</code>，首次进入点一次「登录」。</p>
-          <p><code>npm run start</code></p>
-        </section>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sigil" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="60" cy="60" r="54" opacity=".35"/>
+        <circle cx="60" cy="60" r="45" stroke-dasharray="1 5" opacity=".5"/>
+        <path d="M19 60c10.5-15.8 25-25 41-25s30.5 9.2 41 25c-10.5 15.8-25 25-41 25S29.5 75.8 19 60Z"/>
+        <circle cx="60" cy="60" r="12"/>
+        <circle cx="60" cy="60" r="6" opacity=".6"/>
+        <path d="M60 6v10M60 104v10M6 60h10M104 60h10" opacity=".7"/>
+        <path d="M32 32l5 5M83 83l5 5M88 32l-5 5M37 83l-5 5" opacity=".28"/>
+      </g>
+      <path fill="currentColor" d="M60 53.5c2.8 4.1 3.7 6.5 6.5 9.3-2.8 2.8-3.7 5.2-6.5 9.3-2.8-4.1-3.7-6.5-6.5-9.3 2.8-2.8 3.7-5.2 6.5-9.3Z" opacity=".9"/>
+      <circle cx="60" cy="60" r="2.2" fill="currentColor" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></g></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A10.6 10.6 0 0112 6c6 0 9.5 6 9.5 6a17 17 0 01-3.2 3.9M6.4 7.4A16 16 0 002.5 12S6 18 12 18a10 10 0 003.5-.6"/><path d="M9.8 9.8a3.1 3.1 0 004.4 4.4"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 018 0v3M12 14v2"/></g></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l1-5L16.5 3.5a2.1 2.1 0 013 3L8 18l-4 2Z"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7Z"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10.2A4.5 4.5 0 0112 6.8a4.5 4.5 0 018 3c0 5.5-8 10.2-8 10.2Z"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.2 2"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="M8.5 12l2.3 2.3 4.7-5"/></g></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8h16v12H4V8ZM3 4h18v4H3V4Z"/><path d="M9 12h6"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0115 0"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3.5L21.5 20h-19L12 3.5Z"/><path d="M12 9v5M12 17.4v.2"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></g></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></g></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 18V9h5v5H7M14 18V9h5v5h-3"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5v-17Z"/><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/></g></symbol>
+  </svg>
+
+  <main id="login-screen" class="login-screen">
+    <section class="login-portrait" aria-labelledby="login-title">
+      <div class="portrait-atmosphere" aria-hidden="true"></div>
+      <header class="portrait-head">
+        <div class="brand-large">
+          <svg class="brand-sigil" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sigil"></use></svg>
+          <div>
+            <strong>UWD</strong>
+            <span>UNION OF WORLD DREAMS</span>
+          </div>
+        </div>
+        <div class="portrait-classification">
+          <span class="tiny-dot"></span>
+          <span>公开镜像节点 · PUBLIC MIRROR</span>
+        </div>
+      </header>
+
+      <div class="portrait-orbit" aria-hidden="true">
+        <svg viewBox="0 0 760 760" fill="none">
+          <defs>
+            <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c7a96b" stop-opacity=".14"/>
+              <stop offset="55%" stop-color="#7090b9" stop-opacity=".035"/>
+              <stop offset="100%" stop-color="#080b12" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="arcGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#d5bd85" stop-opacity=".7"/>
+              <stop offset=".55" stop-color="#9fb3cb" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#9fb3cb" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="380" cy="380" r="360" fill="url(#orbitGlow)"/>
+          <g class="orbit-rotate-slow" transform-origin="380 380">
+            <circle cx="380" cy="380" r="312" stroke="#c8d4e4" stroke-opacity=".11" stroke-dasharray="1 8"/>
+            <circle cx="380" cy="380" r="286" stroke="#c7a96b" stroke-opacity=".2"/>
+            <circle cx="380" cy="380" r="198" stroke="#c8d4e4" stroke-opacity=".13"/>
+            <path d="M68 380a312 312 0 01624 0" stroke="url(#arcGradient)" stroke-width="1.2"/>
+            <circle cx="380" cy="68" r="3" fill="#d5bd85"/>
+            <circle cx="126" cy="545" r="2" fill="#9fb3cb" opacity=".6"/>
+            <path d="M380 68v28M380 664v28M68 380h28M664 380h28" stroke="#c8d4e4" stroke-opacity=".25"/>
+          </g>
+          <g class="orbit-rotate-reverse" transform-origin="380 380">
+            <ellipse cx="380" cy="380" rx="338" ry="128" stroke="#9fb3cb" stroke-opacity=".12" transform="rotate(-24 380 380)"/>
+            <ellipse cx="380" cy="380" rx="338" ry="128" stroke="#c7a96b" stroke-opacity=".09" transform="rotate(36 380 380)"/>
+            <circle cx="627" cy="246" r="2.5" fill="#d5bd85" opacity=".8"/>
+            <circle cx="125" cy="500" r="1.8" fill="#9fb3cb" opacity=".7"/>
+          </g>
+          <g opacity=".9">
+            <path d="M380 190c52 51 85 112 85 190s-33 139-85 190c-52-51-85-112-85-190s33-139 85-190Z" stroke="#c8d4e4" stroke-opacity=".16"/>
+            <path d="M190 380c51-52 112-85 190-85s139 33 190 85c-51 52-112 85-190 85s-139-33-190-85Z" stroke="#c7a96b" stroke-opacity=".16"/>
+          </g>
+          <g class="orbit-eye">
+            <circle cx="380" cy="380" r="72" stroke="#c7a96b" stroke-opacity=".3"/>
+            <circle cx="380" cy="380" r="56" stroke="#c8d4e4" stroke-opacity=".18" stroke-dasharray="1 4"/>
+            <circle cx="380" cy="380" r="7" fill="#d5bd85" fill-opacity=".6"/>
+            <path d="M380 308v144M308 380h144" stroke="#c8d4e4" stroke-opacity=".12"/>
+          </g>
+          <g fill="#c8d4e4" opacity=".55" font-family="monospace" font-size="9" letter-spacing="2">
+            <text x="406" y="56">NORTH / 00</text>
+            <text x="625" y="400">EAST / 90</text>
+            <text x="406" y="714">SOUTH / 180</text>
+            <text x="77" y="400">WEST / 270</text>
+          </g>
+          <g stroke="#c8d4e4" stroke-opacity=".22">
+            <path d="M566 190h20v20M194 570h-20v-20M194 190h-20v20M566 570h20v-20"/>
+          </g>
+        </svg>
       </div>
 
-      <ol>
-        <li><code>npm run cms</code>：启动本地代理（8081），保存内容直接写入文件</li>
-        <li><code>npm run dev</code>：启动站点（5173）</li>
-        <li>生产构建：<code>npm run build</code>，产物在 <code>dist/</code></li>
-      </ol>
+      <div class="portrait-content">
+        <p class="eyebrow reveal-item">ARCHIVUM SOMNIORUM · 档案编号 UWD-01</p>
+        <h1 id="login-title" class="reveal-item">
+          <span>全球梦境联盟</span>
+          <span class="title-outline">档案库站点</span>
+        </h1>
+        <div class="portrait-rule reveal-item" aria-hidden="true"><span></span><i>◆</i><span></span></div>
+        <p class="portrait-lede reveal-item">凡有梦处，皆有边界。<br>凡有边界处，皆需守夜。</p>
+        <p class="portrait-desc reveal-item">这里保存清醒世界无法解释的部分：边界的测绘记录、梦产物的收容档案，以及那些在梦中仍然记得自己名字的人。</p>
+      </div>
 
-      <footer>
-        内容目录：<code>content/posts/</code> · 配置：<code>admin/config.yml</code> · 图片：<code>media/</code>
+      <div class="portrait-marginalia" aria-hidden="true">
+        <span>OPEN ARCHIVE / INTERNAL USE ONLY</span>
+        <span>LAT. 00°00′ N — LON. UNKNOWN</span>
+        <span>REV. 2026.12</span>
+      </div>
+
+      <footer class="portrait-foot">
+        <div class="portrait-metrics">
+          <div><span>节点状态</span><strong><i class="signal-dot"></i>链路稳定</strong></div>
+          <div><span>梦境潮汐</span><strong>低位 · 0.03</strong></div>
+          <div><span>本地时间</span><strong id="login-clock">--:--:--</strong></div>
+        </div>
+        <p class="fiction-note">UWD 为虚构叙事企划，与现实中的任何机构无关。</p>
       </footer>
-    </main>
-  </body>
+    </section>
+
+    <section class="login-console" aria-labelledby="verify-title">
+      <div class="console-top">
+        <span class="console-index">ACCESS TERMINAL / 01</span>
+        <span class="console-status"><i class="signal-dot"></i> SECURE LINE</span>
+      </div>
+
+      <div class="login-card">
+        <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+        <div class="card-corner card-corner-br" aria-hidden="true"></div>
+
+        <div class="login-card-head">
+          <svg class="card-sigil" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sigil"></use></svg>
+          <div>
+            <p class="eyebrow" id="verify-title">IDENTITY VERIFICATION</p>
+            <h2>身份核验</h2>
+          </div>
+          <span class="clearance-mark">LEVEL<br><b>?</b></span>
+        </div>
+
+        <p class="login-intro">本节点仅供联盟内部人员与受邀访问者使用。请出示你的访问代号与通行密语，档案库将为你分配对应的阅览层级。</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field-group">
+            <label for="login-name">访问者代号 <em>ACCESS DESIGNATION</em></label>
+            <div class="input-shell">
+              <span class="input-index">01</span>
+              <input id="login-name" name="username" type="text" autocomplete="username" spellcheck="false" maxlength="48" placeholder="输入访问代号" aria-describedby="login-hint">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="login-password">通行密语 <em>PASSPHRASE</em></label>
+            <div class="input-shell">
+              <span class="input-index">02</span>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="输入通行密语" aria-describedby="login-hint">
+              <button id="password-toggle" class="password-toggle" type="button" aria-label="显示通行密语" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="login-hint" class="form-hint">通行密语仅用于建立本次阅览会话，不会以明文保存。</p>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+
+          <button id="login-submit" class="login-submit" type="submit">
+            <span class="button-label">进入档案库</span>
+            <span class="button-meta">ENTER ARCHIVE</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+
+          <div id="login-status" class="login-status" aria-live="polite">
+            <span class="status-pulse"></span>
+            <span class="status-text">等待身份协议握手</span>
+            <span class="status-code">AWAITING HANDSHAKE</span>
+          </div>
+        </form>
+
+        <div class="login-card-foot">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> 所有访问行为将写入节点日志</span>
+          <span>PROTOCOL Ω-7</span>
+        </div>
+      </div>
+
+      <div class="console-bottom">
+        <div class="console-note">
+          <span class="eyebrow">NOTICE TO VISITORS</span>
+          <p>若你在档案中读到了从未发生的历史，请在离开前将其忘记。</p>
+        </div>
+        <div class="console-coords" aria-hidden="true">
+          <span>SECTOR 07</span>
+          <span>DREAM BOUNDARY / STABLE</span>
+          <span>UWD · 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="site-header">
+      <div class="status-strip">
+        <div class="status-strip-left">
+          <span class="internal-mark"><i class="signal-dot"></i> UWD INTERNAL ARCHIVE</span>
+          <span class="strip-sep">/</span>
+          <span>NODE 01</span>
+        </div>
+        <div class="status-strip-center" aria-live="polite">
+          <span class="strip-label">LAST TRANSMISSION</span>
+          <span id="strip-dispatch" class="strip-dispatch">档案库同步中</span>
+        </div>
+        <div class="status-strip-right">
+          <span class="protocol">PROTOCOL Ω-7</span>
+          <span id="node-clock" class="node-clock">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="打开档案目录" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+
+        <a class="site-brand" href="#/" data-nav aria-label="返回档案总览">
+          <svg class="site-brand-sigil" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sigil"></use></svg>
+          <span class="site-brand-type">
+            <strong>全球梦境联盟</strong>
+            <small>UWD <i>/</i> GLOBAL ARCHIVE STATION</small>
+          </span>
+        </a>
+
+        <div class="masthead-context">
+          <span class="context-code">ARCHIVE</span>
+          <span class="context-title">公开镜像节点</span>
+        </div>
+
+        <div class="masthead-actions">
+          <button id="search-open" class="search-trigger" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span>检索档案</span>
+            <kbd>/</kbd>
+          </button>
+          <a id="header-submit" class="header-submit" href="/submit/" data-nav>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"></use></svg>
+            <span>提交记述</span>
+          </a>
+          <div class="session-chip" aria-label="当前访问者信息">
+            <span id="session-avatar" class="session-avatar">U</span>
+            <span class="session-copy">
+              <small id="role-line">档案访问者</small>
+              <strong id="session-name">--</strong>
+            </span>
+            <span id="admin-chip" class="admin-chip" hidden>代行者</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <button id="sidebar-scrim" class="sidebar-scrim" type="button" aria-label="关闭档案目录" tabindex="-1" hidden></button>
+      <aside id="sidebar" class="sidebar" aria-label="档案目录">
+        <div id="sidebar-content" class="sidebar-content"></div>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view" class="view" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-mark">
+        <svg class="footer-sigil" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sigil"></use></svg>
+        <span>UWD / ARCHIVE STATION</span>
+      </div>
+      <p>全球梦境联盟为虚构叙事企划，与现实中的任何机构、人物或事件无关。</p>
+      <div class="site-footer-meta">
+        <span>NODE 01</span>
+        <span id="footer-mode">SERVER MODE</span>
+        <span>REV. 2026.12</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="reading-progress" class="reading-progress" hidden aria-hidden="true"><span></span></div>
+
+  <dialog id="search-dialog" class="search-dialog">
+    <div class="search-shell">
+      <div class="search-head">
+        <div>
+          <span class="eyebrow">ARCHIVE SEARCH / 检索</span>
+          <h2>在档案中寻找一个梦</h2>
+        </div>
+        <button id="search-close" class="icon-button" type="button" aria-label="关闭检索">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="search-field">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="global-search" type="search" placeholder="输入标题、编号、标签或正文片段" autocomplete="off" spellcheck="false" aria-label="检索档案">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-summary">
+        <span id="search-count">输入关键词开始检索</span>
+        <span>标题 · 编号 · 正文 · 标签</span>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-foot">
+        <span><i class="signal-dot"></i> 检索范围：当前权限内的已归档档案</span>
+        <span>PRESS ENTER TO OPEN · ESC TO CLOSE</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="admin-veil" class="admin-veil" hidden aria-hidden="true">
+    <div class="veil-frame">
+      <svg class="veil-sigil" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-sigil"></use></svg>
+      <p class="eyebrow">DEEP CLEARANCE CONFIRMED</p>
+      <h2>欢迎回来，代行者。</h2>
+      <div class="veil-rule"><span></span><i>◆</i><span></span></div>
+      <p>第二层档案权限已开启。你看见的，将多于他们。</p>
+      <span class="veil-code">EXECUTOR / UWD-00</span>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="boot-error" class="boot-error" hidden>
+    <div>
+      <p class="eyebrow">LINK FAILURE</p>
+      <h2>档案链路中断</h2>
+      <p id="boot-error-message">无法连接档案节点，请稍后刷新页面。</p>
+      <button id="boot-retry" type="button" class="button primary">重新连接</button>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
 </html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>提交记述 · 全球梦境联盟档案库</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: #0f141d;
+      --panel-2: #141b26;
+      --line: #2b3443;
+      --text: #e7e2d6;
+      --muted: #98a2b3;
+      --gold: #c7a96b;
+      --blue: #8fa9c8;
+      --danger: #d98d8d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 50% -10%, #16202d 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      line-height: 1.75;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 44px 20px 80px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 28px; }
+    .kicker { font: 12px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .18em; color: var(--gold); }
+    h1 { margin: 8px 0 6px; font-size: 30px; letter-spacing: .04em; }
+    .sub { color: var(--muted); margin: 0; }
+    a { color: var(--blue); }
+    .card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 18px 0;
+      box-shadow: 0 18px 50px rgb(0 0 0 / 25%);
+    }
+    h2 { font-size: 18px; letter-spacing: .06em; margin: 0 0 14px; color: var(--gold); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; letter-spacing: .06em; }
+    input, textarea {
+      width: 100%;
+      background: #0a0e15;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 11px 12px;
+      font: 15px/1.7 inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb(199 169 107 / 12%); }
+    textarea { min-height: 180px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+    button {
+      background: var(--gold);
+      color: #14100a;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 22px;
+      font: 700 14px/1.4 inherit;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    .status { font-size: 13px; color: var(--muted); }
+    .status.ok { color: #8ad6a8; }
+    .status.err { color: var(--danger); }
+    .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .record { border-top: 1px dashed var(--line); padding: 18px 0; }
+    .record:first-of-type { border-top: 0; padding-top: 0; }
+    .record h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: .02em; }
+    .record .meta { color: var(--muted); font-size: 12.5px; font-family: ui-monospace, Consolas, monospace; }
+    .record .body { margin-top: 10px; white-space: pre-wrap; color: #d6d0c4; }
+    .empty { color: var(--muted); }
+    footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; text-align: center; }
+    .badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; color: var(--gold); letter-spacing: .08em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">UWD ARCHIVE NODE 01 · OUTSIDER SUBMISSION</div>
+      <h1>提交记述</h1>
+      <p class="sub">你的记述会先进入代行者审核队列；通过后才会出现在公开档案中。<a href="/">← 返回档案库</a></p>
+    </header>
+
+    <section class="card">
+      <h2>访客投稿</h2>
+      <form id="submit-form">
+        <div class="row">
+          <div>
+            <label for="title">标题</label>
+            <input id="title" name="title" maxlength="120" required placeholder="例如：我在终点站醒来" />
+          </div>
+          <div>
+            <label for="author">署名</label>
+            <input id="author" name="author" maxlength="60" required placeholder="访客编号或化名" />
+          </div>
+        </div>
+        <label for="summary">摘要（可选）</label>
+        <input id="summary" name="summary" maxlength="500" placeholder="一句话描述这段记述" />
+        <label for="body">正文</label>
+        <textarea id="body" name="body" maxlength="20000" required placeholder="用文字记录你的梦境……"></textarea>
+        <div class="hint">支持纯文本与简单分段；提交后由管理员审核，请勿填写真实隐私信息。</div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-button">提交记述</button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>已公开的访客记述 <span class="badge">REVIEWED</span></h2>
+      <div id="records"><p class="empty">正在读取公开记述……</p></div>
+    </section>
+
+    <footer>
+      UWD 为虚构叙事企划，与现实中的任何机构无关 · <a href="/admin/">站点管理入口</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const API = 'https://submit.uwdstation.ccwu.cc';
+      const form = document.getElementById('submit-form');
+      const status = document.getElementById('status');
+      const button = document.getElementById('submit-button');
+      const records = document.getElementById('records');
+
+      function setStatus(text, kind) {
+        status.textContent = text;
+        status.className = 'status' + (kind ? ' ' + kind : '');
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const data = {
+          title: form.title.value.trim(),
+          author: form.author.value.trim(),
+          summary: form.summary.value.trim(),
+          body: form.body.value.trim(),
+          website: form.website.value
+        };
+        if (!data.title || !data.author || !data.body) {
+          setStatus('标题、署名和正文都不能为空。', 'err');
+          return;
+        }
+        button.disabled = true;
+        setStatus('正在提交……');
+        try {
+          const response = await fetch(API + '/submit', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json().catch(() => null);
+          if (!response.ok || !result?.ok) {
+            throw new Error(result?.error || '提交失败');
+          }
+          setStatus('已提交。记述进入审核队列，通过后会出现在这里。', 'ok');
+          form.reset();
+        } catch (error) {
+          setStatus('提交失败：' + (error.message || '网络错误') + '。请稍后重试。', 'err');
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      async function loadRecords() {
+        try {
+          const response = await fetch(API + '/submissions', { headers: { accept: 'application/json' } });
+          const result = await response.json();
+          const items = Array.isArray(result?.items) ? result.items : [];
+          if (items.length === 0) {
+            records.innerHTML = '<p class="empty">还没有通过审核的访客记述。</p>';
+            return;
+          }
+          records.replaceChildren();
+          for (const item of items) {
+            const article = document.createElement('article');
+            article.className = 'record';
+            const title = document.createElement('h3');
+            title.textContent = item.title || '未命名记述';
+            const meta = document.createElement('div');
+            meta.className = 'meta';
+            meta.textContent = `${item.author || '匿名访客'} · ${(item.date || '').slice(0, 10)}`;
+            const summary = document.createElement('p');
+            summary.className = 'body';
+            summary.textContent = item.summary || '';
+            const body = document.createElement('div');
+            body.className = 'body';
+            body.textContent = item.body || '';
+            article.append(title, meta, summary, body);
+            records.append(article);
+          }
+        } catch {
+          records.innerHTML = '<p class="empty">暂时无法读取公开记述，请稍后再试。</p>';
+        }
+      }
+
+      loadRecords();
+    })();
+  </script>
+</body>
+</html>

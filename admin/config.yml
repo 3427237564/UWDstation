@@ -1,15 +1,5 @@
-# 生产环境配置模板（GitHub 后端 + Cloudflare Worker OAuth 代理）
-#
-# 使用方法：
-#   1) 按 ../oauth-worker/README.md 部署 Worker，拿到 https://decap-oauth.<子域>.workers.dev
-#   2) 把下面的 <你的子域> 替换成实际值
-#   3) 用本文件替换 admin/config.yml（或把内容合并进去），然后重新构建
-#
-# 注意：
-#   - 本模板没有 local_backend；本地调试请继续用 config.yml 或改回 local_backend: true
-#   - repo 必须是 owner/repo；UWDstation 仓库需要先有 commit（当前是空仓库）
-
-# site_url: https://uwedstation.ccwu.cc
+# Decap CMS：GitHub 后端 + Cloudflare Worker OAuth
+site_url: https://uwdstation.ccwu.cc
 
 backend:
   name: github
@@ -23,6 +13,29 @@ media_folder: "media"
 public_folder: "/media"
 
 collections:
+  - name: "submissions"
+    label: "访客投稿"
+    label_singular: "投稿"
+    description: "访客通过 /submit/ 提交的记述；把状态改为「已发布」后会在网站公开"
+    folder: "content/submissions"
+    create: false
+    delete: true
+    sortable_fields: ["date", "title", "status"]
+    fields:
+      - { name: "title", label: "标题", widget: "string" }
+      - { name: "author", label: "署名", widget: "string" }
+      - { name: "date", label: "提交时间", widget: "string", required: false }
+      - { name: "summary", label: "摘要", widget: "text", required: false }
+      - name: "status"
+        label: "状态"
+        widget: "select"
+        options:
+          - { label: "待审核", value: "pending" }
+          - { label: "已发布", value: "published" }
+          - { label: "已驳回", value: "rejected" }
+      - { name: "reviewNote", label: "审核备注", widget: "text", required: false }
+      - { name: "body", label: "正文", widget: "markdown" }
+
   - name: "posts"
     label: "文章"
     label_singular: "文章"
@@ -31,7 +44,6 @@ collections:
     create: true
     delete: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    preview_path: "posts/{{slug}}"
     sortable_fields: ["date", "title"]
     fields:
       - { name: "title", label: "标题", widget: "string" }

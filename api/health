@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "service": "uwd-static",
+  "mode": "local",
+  "node": "LOCAL DEMO",
+  "note": "This static fallback keeps submissions in the visitor's browser. Run server/server.js for a shared archive node."
+}
