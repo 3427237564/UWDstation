@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>内容管理 · Decap CMS</title>
-    <script src="./assets/admin.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <script>
+    (function () {
+      var sources = ["https://fastly.jsdelivr.net/gh/3427237564/UWDstation@main/admin/assets/admin.js","./assets/admin.js"];
+      function load(index) {
+        if (index >= sources.length) return;
+        var script = document.createElement('script');
+        script.src = sources[index];
+        script.async = false;
+        script.onerror = function () { load(index + 1); };
+        document.body.appendChild(script);
+      }
+      load(0);
+    })();
+  </script>
+  </body>
 </html>
