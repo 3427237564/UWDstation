@@ -311,6 +311,12 @@ async function enterApp(session, { fromLogin }) {
 function applySessionToShell() {
   if (!state.session) return;
   const admin = state.session.isAdmin;
+  try {
+    if (admin) localStorage.setItem('uwd.admin.unlocked', '1');
+    else localStorage.removeItem('uwd.admin.unlocked');
+  } catch {
+    /* 隐私模式下忽略存储错误 */
+  }
   document.body.classList.toggle('is-admin', admin);
   document.body.dataset.mode = state.api?.mode || 'local';
   dom.sessionName.textContent = state.session.displayName;
@@ -719,6 +725,7 @@ async function logout() {
   } catch {
     /* noop */
   }
+  try { localStorage.removeItem('uwd.admin.unlocked'); } catch { /* noop */ }
   clearSessionFlag();
   state.session = null;
   state.documents = [];
@@ -742,6 +749,7 @@ async function logout() {
 
 function showLoginScreen(message = '') {
   state.session = null;
+  try { localStorage.removeItem('uwd.admin.unlocked'); } catch { /* noop */ }
   dom.app.hidden = true;
   dom.loginScreen.hidden = false;
   dom.loginScreen.classList.remove('is-leaving');

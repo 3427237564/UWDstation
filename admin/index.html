@@ -9,6 +9,15 @@
   <body>
     <script>
     (function () {
+      try {
+        if (localStorage.getItem('uwd.admin.unlocked') !== '1') {
+          location.replace('/');
+          return;
+        }
+      } catch {
+        location.replace('/');
+        return;
+      }
       var sources = ["https://fastly.jsdelivr.net/gh/3427237564/UWDstation@main/admin/assets/admin.js","./assets/admin.js"];
       function load(index) {
         if (index >= sources.length) return;
