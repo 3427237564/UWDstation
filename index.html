@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decap CMS 示例站点</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f5;
+        --card: #ffffff;
+        --text: #1f2328;
+        --muted: #6b7280;
+        --accent: #0b6b5e;
+        --border: #e5e7eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1115;
+          --card: #171a21;
+          --text: #e8eaed;
+          --muted: #9aa3af;
+          --accent: #4fd1c5;
+          --border: #262b35;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background: radial-gradient(1200px 600px at 20% 0%, color-mix(in srgb, var(--accent) 10%, var(--bg)) 0%, var(--bg) 60%);
+        color: var(--text);
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      }
+      main {
+        width: min(760px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 36px 34px;
+        box-shadow: 0 24px 80px rgb(0 0 0 / 8%);
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+      .lead { margin: 0 0 28px; color: var(--muted); line-height: 1.7; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        background: color-mix(in srgb, var(--card) 82%, var(--bg));
+      }
+      .card h2 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+      a.button {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { a.button { color: #06231f; } }
+      code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+      }
+      ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+      footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Decap CMS 示例站点</h1>
+      <p class="lead">
+        这是一个最小可运行的 Decap CMS 项目：内容用 Markdown 存放，后台是单页管理界面，本地编辑通过
+        <code>decap-server</code> 直接读写仓库文件。
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>内容管理</h2>
+          <p>打开 Decap CMS 后台，新建或编辑文章。</p>
+          <a class="button" href="/admin/">进入 /admin/</a>
+        </section>
+        <section class="card">
+          <h2>本地怎么用</h2>
+          <p>在项目目录运行下面的命令，然后访问 <code>http://localhost:5173/admin/</code>，首次进入点一次「登录」。</p>
+          <p><code>npm run start</code></p>
+        </section>
+      </div>
+
+      <ol>
+        <li><code>npm run cms</code>：启动本地代理（8081），保存内容直接写入文件</li>
+        <li><code>npm run dev</code>：启动站点（5173）</li>
+        <li>生产构建：<code>npm run build</code>，产物在 <code>dist/</code></li>
+      </ol>
+
+      <footer>
+        内容目录：<code>content/posts/</code> · 配置：<code>admin/config.yml</code> · 图片：<code>media/</code>
+      </footer>
+    </main>
+  </body>
+</html>

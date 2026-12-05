@@ -1,0 +1,66 @@
+# 生产环境配置模板（GitHub 后端 + Cloudflare Worker OAuth 代理）
+#
+# 使用方法：
+#   1) 按 ../oauth-worker/README.md 部署 Worker，拿到 https://decap-oauth.<子域>.workers.dev
+#   2) 把下面的 <你的子域> 替换成实际值
+#   3) 用本文件替换 admin/config.yml（或把内容合并进去），然后重新构建
+#
+# 注意：
+#   - 本模板没有 local_backend；本地调试请继续用 config.yml 或改回 local_backend: true
+#   - repo 必须是 owner/repo；UWDstation 仓库需要先有 commit（当前是空仓库）
+
+# site_url: https://uwedstation.ccwu.cc
+
+backend:
+  name: github
+  repo: 3427237564/UWDstation
+  branch: main
+  base_url: https://decap-oauth.example.workers.dev  # ← 部署 Worker 后把 example 换成你的子域
+
+locale: zh_Hans
+
+media_folder: "media"
+public_folder: "/media"
+
+collections:
+  - name: "posts"
+    label: "文章"
+    label_singular: "文章"
+    description: "保存为 content/posts/ 下的 Markdown 文件"
+    folder: "content/posts"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "posts/{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: "title", label: "标题", widget: "string" }
+      - {
+          name: "date",
+          label: "日期",
+          widget: "datetime",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          format: "YYYY-MM-DD"
+        }
+      - {
+          name: "description",
+          label: "摘要",
+          widget: "text",
+          required: false
+        }
+      - {
+          name: "tags",
+          label: "标签",
+          widget: "list",
+          required: false,
+          default: []
+        }
+      - {
+          name: "cover",
+          label: "封面图",
+          widget: "image",
+          required: false,
+          choose_url: true
+        }
+      - { name: "body", label: "正文", widget: "markdown" }
