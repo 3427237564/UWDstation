@@ -6330,3 +6330,27 @@ dialog::backdrop {
     color: #000;
   }
 }
+
+/* ── Decap 共享审核入口（仅第二层权限中枢） ── */
+.decap-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+  padding: 22px 24px;
+  border: 1px solid rgba(199, 169, 107, 0.42);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(199, 169, 107, 0.12), rgba(15, 20, 29, 0.92));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+.decap-bridge-copy { max-width: 620px; }
+.decap-bridge-copy .eyebrow { margin: 0 0 4px; }
+.decap-bridge-copy h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: .04em; }
+.decap-bridge-copy p { margin: 0; color: var(--muted, #98a2b3); }
+.decap-bridge-copy code { color: var(--gold, #c7a96b); }
+.decap-bridge-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .decap-bridge { align-items: flex-start; }
+}

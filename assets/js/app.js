@@ -317,8 +317,8 @@ function applySessionToShell() {
   dom.roleLine.textContent = admin ? '代行者 / 深度权限' : '档案访问者 / 公开层';
   dom.sessionAvatar.textContent = initialFor(state.session.displayName);
   dom.adminChip.hidden = !admin;
-  dom.headerSubmit.hidden = admin;
-  dom.headerSubmit.setAttribute('aria-hidden', String(admin));
+  dom.headerSubmit.hidden = false;
+  dom.headerSubmit.removeAttribute('aria-hidden');
   if (dom.footerMode) {
     dom.footerMode.textContent = state.api?.mode === 'server' ? 'SERVER NODE / SYNCED' : 'LOCAL NODE / DEMO';
   }

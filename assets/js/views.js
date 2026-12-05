@@ -873,12 +873,23 @@ export function renderAdmin(state, tab = 'review') {
         <a class="button small" href="#/admin/library" data-nav>档案管理</a>
         <a class="button small quiet" href="#/" data-nav>返回公开总览</a>
       </div>
-      ${!admin ? '' : ''}
+    </section>
+
+    <section class="decap-bridge">
+      <div class="decap-bridge-copy">
+        <p class="eyebrow">SHARED REVIEW · DECAP CMS</p>
+        <h2>共享投稿审核</h2>
+        <p>访客在 <strong>/submit/</strong> 提交的记述会写入 GitHub 的 <code>content/submissions</code>。在 Decap 审核后台里修改内容、填写审核备注，并把状态改为「已发布」，所有访客都能在投稿页看到。</p>
+      </div>
+      <div class="decap-bridge-actions">
+        <a class="button primary" href="/admin/" target="_blank" rel="noopener">打开 Decap 审核后台</a>
+        <a class="button small" href="/submit/" target="_blank" rel="noopener">访客投稿页</a>
+      </div>
     </section>
 
     ${
       !api.capabilities.sharedReview
-        ? '<div class="local-mode-note">当前为静态演示节点。审核与修订结果只保存在此浏览器中。若要让所有访问者共享同一份档案与审核队列，请以 Node 节点模式运行本网站。</div>'
+        ? '<div class="local-mode-note">当前 UWD 内置的审核队列只是本浏览器的静态演示，不影响其他访客。真正的共享投稿与审核请使用上方的 Decap 审核后台。</div>'
         : ''
     }
 
