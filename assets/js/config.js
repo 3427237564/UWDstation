@@ -28,6 +28,36 @@ export const CONFIG = Object.freeze({
       alias: '永恒',
       hash: 'e28f0c64c902e67b4f7581ae2dd6009880720d60b3cf6feba1bc0c4e3e3c0aa7',
     },
+    {
+      username: '生命',
+      alias: '生命',
+      hash: 'c9511b2e63a31833455edc26abe259464059c5c31c136af78b4188eac3c4a6da',
+    },
+    {
+      username: '审判',
+      alias: '审判',
+      hash: '8b88121e37b8063255dc9bd318595f7edae5761cfe30db7570f2178d0cf038c3',
+    },
+    {
+      username: '星河',
+      alias: '星河',
+      hash: 'aa6b5089bfad66b79c1aef4234a4a8a564901732209ceb0309a64790b18cec9c',
+    },
+    {
+      username: '博学',
+      alias: '博学',
+      hash: '99c8bb7da25b788ae2d38f4c243f725c91867e2fdecd5b189024aa009b18d94f',
+    },
+    {
+      username: '诡计',
+      alias: '诡计',
+      hash: '0bbedf665fedcf21f0d62db600dc0e3b3bb0e396cc05e911a18e3de02a96df80',
+    },
+    {
+      username: '战争',
+      alias: '战争',
+      hash: '2b6e26ffb1d3dd884dc3cf9c3fef01a642136fa0dad7bbba611ae524003a862b',
+    },
   ],
   localAdminSalt: 'uwd-local::',
   maxTitle: 80,
