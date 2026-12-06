@@ -872,12 +872,11 @@ async function handleAdminAction(action, docId, trigger) {
     if (action === 'create') url = `${base}/new`;
     else if (docId) url = `${base}/entries/${encodeURIComponent(docId)}`;
     const opened = window.open(url, '_blank', 'noopener');
-    toast(
-      opened
-        ? '已打开 Decap 编辑后台；保存后会提交 GitHub。'
-        : '浏览器拦截了新窗口，请允许弹窗后重试。',
-      opened ? 'info' : 'error'
-    );
+    if (!opened) {
+      window.location.href = url;
+      return;
+    }
+    toast('已打开 Decap 编辑后台；保存后会提交 GitHub。', 'info');
     return;
   }
 
