@@ -1,0 +1,29 @@
+{
+  "category": "gods",
+  "classification": "绝密",
+  "status": "published",
+  "protected": false,
+  "featured": false,
+  "author": "神明观测局",
+  "tags": [
+    "神明",
+    "原生神明",
+    "概念",
+    "人类"
+  ],
+  "createdAt": "2026-12-06T04:57:38.893Z",
+  "updatedAt": "2026-12-06T04:57:38.893Z",
+  "publishedAt": "2026-12-06T04:57:38.893Z",
+  "likes": 0,
+  "likedBy": [],
+  "reviewNote": "",
+  "reviewedBy": "神明观测局",
+  "reviewedAt": "2026-12-06T04:57:38.893Z",
+  "submittedBy": null,
+  "id": "uwd-god-001",
+  "code": "UWD-601",
+  "title": "人类",
+  "summary": "梦境原生神明 · 「人类」概念",
+  "order": 1,
+  "body": "> 人生天地间，忽如远行客。\n> ——《古诗十九首·青青陵上柏》\n\n作为「人类」概念的原生具象，祂的位格远在寻常代行者之上；凡人所能见到的，只是祂意志投下的一层残影。"
+}

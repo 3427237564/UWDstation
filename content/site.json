@@ -54,6 +54,12 @@
       "title": "访客记述",
       "en": "OUTSIDER RECORDS",
       "description": "经审核后归档的外部梦境记述。每一份自述，都可能是边界的一部分。"
+    },
+    {
+      "id": "gods",
+      "code": "08",
+      "title": "神明",
+      "en": "DEITIES"
     }
   ]
 }
