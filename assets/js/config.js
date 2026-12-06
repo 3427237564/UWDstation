@@ -60,4 +60,5 @@ export const CATEGORY_FALLBACK = {
   visitor: { id: 'visitor', code: '07', title: '访客记述', en: 'OUTSIDER RECORDS' },
   gods: { id: 'gods', code: '08', title: '神明', en: 'DEITIES' },
   emergency: { id: 'emergency', code: '09', title: '应急档案', en: 'EMERGENCY ARCHIVES' },
+  military: { id: 'military', code: '10', title: '军事基地', en: 'MILITARY INSTALLATIONS' },
 };

@@ -46,6 +46,7 @@ collections:
           - { label: "访客记述", value: "visitor" }
           - { label: "神明", value: "gods" }
           - { label: "应急档案", value: "emergency" }
+          - { label: "军事基地", value: "military" }
       - { name: "summary", label: "摘要", widget: "text", required: false }
       - name: "classification"
         label: "密级"
