@@ -58,4 +58,5 @@ export const CATEGORY_FALLBACK = {
   organizations: { id: 'organizations', code: '05', title: '相关组织', en: 'AFFILIATES' },
   artifacts: { id: 'artifacts', code: '06', title: '梦境产物', en: 'DREAM ARTIFACTS' },
   visitor: { id: 'visitor', code: '07', title: '访客记述', en: 'OUTSIDER RECORDS' },
+  gods: { id: 'gods', code: '08', title: '神明', en: 'DEITIES' },
 };
