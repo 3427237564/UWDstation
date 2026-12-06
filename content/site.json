@@ -66,6 +66,12 @@
       "code": "09",
       "title": "应急档案",
       "en": "EMERGENCY ARCHIVES"
+    },
+    {
+      "id": "military",
+      "code": "10",
+      "title": "军事基地",
+      "en": "MILITARY INSTALLATIONS"
     }
   ]
 }
