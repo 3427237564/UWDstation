@@ -60,6 +60,12 @@
       "code": "08",
       "title": "神明",
       "en": "DEITIES"
+    },
+    {
+      "id": "emergency",
+      "code": "09",
+      "title": "应急档案",
+      "en": "EMERGENCY ARCHIVES"
     }
   ]
 }
