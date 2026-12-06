@@ -1,0 +1,59 @@
+{
+  "siteNotice": "本档案库为虚构叙事企划。页面内所有机构、人物与事件均非真实存在。",
+  "dispatches": [
+    "第 47 次边界同步完成。三份访客记述等待校验。",
+    "夜间阅览区开放至当地时间 05:00。请勿在梦中转述密级内容。",
+    "代行者名录更新：一处名称已根据本人要求隐去。"
+  ],
+  "categories": [
+    {
+      "id": "intro",
+      "code": "01",
+      "title": "基本简介",
+      "en": "THE ALLIANCE",
+      "description": "联盟的成立缘由、职权边界与档案使用规程。"
+    },
+    {
+      "id": "history",
+      "code": "02",
+      "title": "全球宏观历史",
+      "en": "MACROHISTORY",
+      "description": "从入梦者的零散记载，到国际联盟时期的前身、联合国授权与 1981 年委员制改组。"
+    },
+    {
+      "id": "committees",
+      "code": "03",
+      "title": "下属委员会",
+      "en": "COMMITTEES",
+      "description": "联盟各常设机构、职权分工与行动准则。"
+    },
+    {
+      "id": "agents",
+      "code": "04",
+      "title": "代行者名录",
+      "en": "EXECUTORS",
+      "description": "拥有深度梦境权限的个体。记录有限，且不保证完整。"
+    },
+    {
+      "id": "organizations",
+      "code": "05",
+      "title": "相关组织",
+      "en": "AFFILIATES",
+      "description": "与联盟保持观测、协作或停火关系的其他机构。"
+    },
+    {
+      "id": "artifacts",
+      "code": "06",
+      "title": "梦境产物",
+      "en": "DREAM ARTIFACTS",
+      "description": "自梦境边界带回的造物、工业品与异常样本。"
+    },
+    {
+      "id": "visitor",
+      "code": "07",
+      "title": "访客记述",
+      "en": "OUTSIDER RECORDS",
+      "description": "经审核后归档的外部梦境记述。每一份自述，都可能是边界的一部分。"
+    }
+  ]
+}
