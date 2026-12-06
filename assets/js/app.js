@@ -152,14 +152,26 @@ async function boot() {
   try {
     state.api = await ArchiveApi.connect();
     if (dom.footerMode) {
-      dom.footerMode.textContent = state.api.mode === 'server' ? 'SERVER NODE / SYNCED' : 'LOCAL NODE / DEMO';
+      dom.footerMode.textContent =
+        state.api.mode === 'server'
+          ? 'SERVER NODE / SYNCED'
+          : state.api.mode === 'remote'
+            ? 'GITHUB NODE / SYNCED'
+            : 'LOCAL NODE / DEMO';
     }
     const session = await state.api.getSession();
     if (session.authenticated && hasSessionFlag()) {
       await enterApp(session, { fromLogin: false });
     } else {
       showLoginScreen();
-      setLoginStatus('档案节点已就绪', state.api.mode === 'server' ? 'NODE 01 / SHARED ARCHIVE' : 'LOCAL MIRROR / READY');
+      setLoginStatus(
+        '档案节点已就绪',
+        state.api.mode === 'server'
+          ? 'NODE 01 / SHARED ARCHIVE'
+          : state.api.mode === 'remote'
+            ? 'GITHUB NODE / READY'
+            : 'LOCAL MIRROR / READY'
+      );
       dom.loginSubmit.disabled = false;
       window.setTimeout(() => dom.loginName?.focus({ preventScroll: true }), 250);
     }
@@ -297,7 +309,9 @@ async function enterApp(session, { fromLogin }) {
       window.setTimeout(showAdminVeil, 320);
     }
     if (fromLogin && state.api.mode === 'local') {
-      toast('当前为本地演示节点。审核与改动仅保存在此浏览器。', 'info');
+      toast('当前为本地镜像。未能连接 GitHub 内容节点，修改仍只保存在此浏览器。', 'info');
+    } else if (fromLogin && state.api.mode === 'remote') {
+      toast('已连接 GitHub 档案节点。编辑、删除、审核请使用 Decap 审核后台。', 'info');
     }
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -326,7 +340,12 @@ function applySessionToShell() {
   dom.headerSubmit.hidden = false;
   dom.headerSubmit.removeAttribute('aria-hidden');
   if (dom.footerMode) {
-    dom.footerMode.textContent = state.api?.mode === 'server' ? 'SERVER NODE / SYNCED' : 'LOCAL NODE / DEMO';
+    dom.footerMode.textContent =
+      state.api?.mode === 'server'
+        ? 'SERVER NODE / SYNCED'
+        : state.api?.mode === 'remote'
+          ? 'GITHUB NODE / SYNCED'
+          : 'LOCAL NODE / DEMO';
   }
 }
 

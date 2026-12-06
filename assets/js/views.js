@@ -141,7 +141,7 @@ export function renderSidebar(state) {
         <span class="eyebrow">ARCHIVE INDEX / 目录</span>
         <strong>档案库</strong>
       </div>
-      <div class="side-node"><span class="signal-dot"></span>${api.mode === 'server' ? 'NODE 01' : 'LOCAL'}</div>
+      <div class="side-node"><span class="signal-dot"></span>${api.mode === 'server' ? 'NODE 01' : api.mode === 'remote' ? 'GITHUB' : 'LOCAL'}</div>
       <button id="sidebar-close" class="icon-button side-close" type="button" aria-label="关闭目录">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
       </button>
@@ -174,7 +174,7 @@ export function renderSidebar(state) {
         <span class="side-link-text">终止访问会话</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logout"></use></svg>
       </button>
-      <p class="side-footer-note">${api.mode === 'server' ? 'SERVER NODE · SHARED ARCHIVE' : 'LOCAL NODE · THIS BROWSER ONLY'}<br>UWD ARCHIVE / REV. 2026.12</p>
+      <p class="side-footer-note">${api.mode === 'server' ? 'SERVER NODE · SHARED ARCHIVE' : api.mode === 'remote' ? 'GITHUB NODE · SHARED ARCHIVE' : 'LOCAL NODE · THIS BROWSER ONLY'}<br>UWD ARCHIVE / REV. 2026.12</p>
     </div>
   `;
 }
@@ -255,7 +255,7 @@ export function renderHome(state) {
         <p class="eyebrow">COLLECTIONS / 馆藏索引</p>
         <h2 class="section-title">七类记录，一条边界</h2>
       </div>
-      <span class="page-side-note"><strong>${api.mode === 'server' ? 'SHARED NODE' : 'LOCAL DEMO'}</strong>${api.mode === 'server' ? '跨访问者档案同步' : '写入仅保存在当前浏览器'}</span>
+      <span class="page-side-note"><strong>${api.mode === 'server' ? 'SHARED NODE' : api.mode === 'remote' ? 'GITHUB NODE' : 'LOCAL DEMO'}</strong>${api.mode === 'server' ? '跨访问者档案同步' : api.mode === 'remote' ? '档案来自 GitHub，编辑请用 Decap' : '写入仅保存在当前浏览器'}</span>
     </div>
 
     <div class="category-grid">
