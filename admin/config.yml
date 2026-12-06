@@ -13,11 +13,87 @@ media_folder: "media"
 public_folder: "/media"
 
 collections:
+  # 主站档案：一篇一个 JSON，字段与 UWD 原数据结构一致
+  - name: "archive"
+    label: "档案库"
+    label_singular: "档案"
+    description: "主站的所有档案文档；保存后提交 GitHub，Worker 会读取并更新主站"
+    folder: "content/archive"
+    extension: "json"
+    format: "json"
+    create: true
+    delete: true
+    identifier_field: "title"
+    slug: "{{fields.id}}"
+    summary: "{{title}} · {{status}}"
+    sortable_fields: ["order", "title", "code", "status"]
+    editor:
+      preview: false
+    fields:
+      - { name: "id", label: "ID（文件名）", widget: "string", hint: "例如 uwd-000；新建后不要改，否则会换文件" }
+      - { name: "code", label: "编号", widget: "string" }
+      - { name: "title", label: "标题", widget: "string" }
+      - name: "category"
+        label: "分类"
+        widget: "select"
+        options:
+          - { label: "基本简介", value: "intro" }
+          - { label: "全球宏观历史", value: "history" }
+          - { label: "下属委员会", value: "committees" }
+          - { label: "代行者名录", value: "agents" }
+          - { label: "相关组织", value: "organizations" }
+          - { label: "梦境产物", value: "artifacts" }
+          - { label: "访客记述", value: "visitor" }
+      - { name: "summary", label: "摘要", widget: "text", required: false }
+      - name: "classification"
+        label: "密级"
+        widget: "select"
+        options: ["公开", "内部", "机密", "绝密"]
+      - name: "status"
+        label: "状态"
+        widget: "select"
+        options:
+          - { label: "已发布", value: "published" }
+          - { label: "待审核", value: "pending" }
+          - { label: "已驳回", value: "rejected" }
+      - { name: "protected", label: "核心只读", widget: "boolean", default: false, required: false }
+      - { name: "featured", label: "推荐", widget: "boolean", default: false, required: false }
+      - { name: "author", label: "作者", widget: "string", required: false }
+      - name: "tags"
+        label: "标签"
+        widget: "list"
+        required: false
+        field: { label: "标签", name: "tag", widget: "string" }
+      - { name: "createdAt", label: "创建时间", widget: "string", required: false }
+      - { name: "updatedAt", label: "更新时间", widget: "string", required: false }
+      - { name: "publishedAt", label: "发布时间", widget: "string", required: false }
+      - { name: "likes", label: "点赞数", widget: "number", default: 0, required: false }
+      - name: "likedBy"
+        label: "点赞访客"
+        widget: "list"
+        required: false
+        field: { label: "访客ID", name: "visitorId", widget: "string" }
+      - { name: "order", label: "排序", widget: "number", default: 0, required: false }
+      - { name: "body", label: "正文", widget: "markdown" }
+      - { name: "reviewNote", label: "审核备注", widget: "text", required: false }
+      - { name: "reviewedBy", label: "审核人", widget: "string", required: false }
+      - { name: "reviewedAt", label: "审核时间", widget: "string", required: false }
+      - name: "submittedBy"
+        label: "提交者"
+        widget: "object"
+        required: false
+        fields:
+          - { name: "visitorId", label: "访客ID", widget: "string", required: false }
+          - { name: "alias", label: "别名", widget: "string", required: false }
+
+  # 访客投稿：Worker 写入待审 JSON，管理员在这里审核
   - name: "submissions"
     label: "访客投稿"
     label_singular: "投稿"
     description: "访客通过 /submit/ 提交的记述；把状态改为「已发布」后会在网站公开"
     folder: "content/submissions"
+    extension: "md"
+    format: "frontmatter"
     create: false
     delete: true
     sortable_fields: ["date", "title", "status"]
@@ -36,6 +112,7 @@ collections:
       - { name: "reviewNote", label: "审核备注", widget: "text", required: false }
       - { name: "body", label: "正文", widget: "markdown" }
 
+  # 普通文章（保留原有集合）
   - name: "posts"
     label: "文章"
     label_singular: "文章"
@@ -55,24 +132,31 @@ collections:
           time_format: false,
           format: "YYYY-MM-DD"
         }
-      - {
-          name: "description",
-          label: "摘要",
-          widget: "text",
-          required: false
-        }
-      - {
-          name: "tags",
-          label: "标签",
-          widget: "list",
-          required: false,
-          default: []
-        }
-      - {
-          name: "cover",
-          label: "封面图",
-          widget: "image",
-          required: false,
-          choose_url: true
-        }
+      - { name: "description", label: "摘要", widget: "text", required: false }
+      - { name: "tags", label: "标签", widget: "list", required: false, default: [] }
+      - { name: "cover", label: "封面图", widget: "image", required: false, choose_url: true }
       - { name: "body", label: "正文", widget: "markdown" }
+
+  # 站点配置：分类、广播、站点公告
+  - name: "site"
+    label: "站点配置"
+    files:
+      - name: "config"
+        label: "分类与广播"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { name: "siteNotice", label: "站点公告", widget: "text", required: false }
+          - name: "dispatches"
+            label: "广播"
+            widget: "list"
+            required: false
+            field: { label: "广播", name: "text", widget: "string" }
+          - name: "categories"
+            label: "分类"
+            widget: "list"
+            fields:
+              - { name: "id", label: "ID", widget: "string" }
+              - { name: "code", label: "编号", widget: "string" }
+              - { name: "title", label: "标题", widget: "string" }
+              - { name: "en", label: "英文名", widget: "string", required: false }

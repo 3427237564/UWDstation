@@ -845,6 +845,23 @@ function showAdminVeil() {
 
 async function handleAdminAction(action, docId, trigger) {
   if (!state.session?.isAdmin) return;
+
+  // 主站已改为 GitHub 数据源：第二层的编辑/删除/审核统一交给 Decap。
+  if (state.api.mode === 'remote') {
+    const base = 'https://uwdstation.ccwu.cc/admin/#/collections/archive';
+    let url = base;
+    if (action === 'create') url = `${base}/new`;
+    else if (docId) url = `${base}/entries/${encodeURIComponent(docId)}`;
+    const opened = window.open(url, '_blank', 'noopener');
+    toast(
+      opened
+        ? '已打开 Decap 编辑后台；保存后会提交 GitHub。'
+        : '浏览器拦截了新窗口，请允许弹窗后重试。',
+      opened ? 'info' : 'error'
+    );
+    return;
+  }
+
   if (action === 'create') {
     openDocumentEditor(null);
     return;

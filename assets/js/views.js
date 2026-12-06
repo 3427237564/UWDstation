@@ -889,7 +889,11 @@ export function renderAdmin(state, tab = 'review') {
 
     ${
       !api.capabilities.sharedReview
-        ? '<div class="local-mode-note">当前 UWD 内置的审核队列只是本浏览器的静态演示，不影响其他访客。真正的共享投稿与审核请使用上方的 Decap 审核后台。</div>'
+        ? `<div class="local-mode-note">${
+            api.capabilities.remoteArchive
+              ? '主站档案来自 GitHub。编辑、删除、审核请使用上方 Decap 审核后台；本站不再把正式修改写入 localStorage。'
+              : '当前为本地镜像，未能连接 GitHub 内容节点；请检查网络后刷新。'
+          }</div>`
         : ''
     }
 

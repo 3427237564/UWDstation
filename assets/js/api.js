@@ -156,7 +156,25 @@ export class ArchiveApi {
         }
       }
     } catch {
-      // No API node. Fall through to the self-contained static archive.
+      // No API node. Fall through to the GitHub-backed archive.
+    }
+
+    if (CONFIG.archiveUrl) {
+      try {
+        const response = await fetch(CONFIG.archiveUrl, {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        if (response.ok) {
+          const data = await response.json();
+          const archive = data?.archive ?? data;
+          if (archive && Array.isArray(archive.documents) && Array.isArray(archive.categories)) {
+            return new ArchiveApi({ mode: 'remote', seed: ensureSeedShape(archive) });
+          }
+        }
+      } catch {
+        // Worker 不可用时回退到本地 seed，保证只读档案仍可打开。
+      }
     }
 
     let seed;
@@ -176,6 +194,7 @@ export class ArchiveApi {
     return {
       sharedReview: this.mode === 'server',
       localAdmin: this.mode === 'local',
+      remoteArchive: this.mode === 'remote',
     };
   }
 
@@ -254,14 +273,17 @@ export class ArchiveApi {
       return fetchJson(joinApi(this.base, '/api/archive'));
     }
     const session = this.requireLocalSession();
-    const db = this.readLocalDb();
-    const visible = db.documents.filter(
-      (doc) =>
-        doc.status === 'published' ||
-        (doc.status !== 'published' &&
-          doc.submittedBy?.visitorId &&
-          doc.submittedBy.visitorId === session.vid)
-    );
+    const db = this.mode === 'remote' ? { documents: this.seed.documents } : this.readLocalDb();
+    const visible =
+      this.mode === 'remote' && session.role === 'admin'
+        ? db.documents
+        : db.documents.filter(
+            (doc) =>
+              doc.status === 'published' ||
+              (doc.status !== 'published' &&
+                doc.submittedBy?.visitorId &&
+                doc.submittedBy.visitorId === session.vid)
+          );
 
     const documents = visible.map((doc) => this.serializeLocalDocument(doc, session));
     const categoryCounts = new Map();
@@ -287,12 +309,12 @@ export class ArchiveApi {
       dispatches: Array.isArray(this.seed.dispatches) ? this.seed.dispatches : [],
       siteNotice: this.seed.siteNotice || '',
       meta: {
-        node: 'UWD-ARCHIVE-LOCAL',
+        node: this.mode === 'remote' ? 'UWD-ARCHIVE-GITHUB' : 'UWD-ARCHIVE-LOCAL',
         protocol: 'OMEGA-7',
         generatedAt: new Date().toISOString(),
         published: published.length,
         likes,
-        mode: 'local',
+        mode: this.mode,
       },
     };
     if (session.role === 'admin') {
@@ -314,6 +336,9 @@ export class ArchiveApi {
         method: 'POST',
         body: {},
       });
+    }
+    if (this.mode === 'remote') {
+      throw new ApiError('点赞数据暂未接入共享数据源。', { code: 'NOT_SUPPORTED' });
     }
     const session = this.requireLocalSession();
     const db = this.readLocalDb();
@@ -340,6 +365,9 @@ export class ArchiveApi {
         method: 'POST',
         body: payload,
       });
+    }
+    if (this.mode === 'remote') {
+      throw new ApiError('请使用 /submit/ 投稿页提交记述。', { code: 'USE_SUBMIT_PAGE' });
     }
     const session = this.requireLocalSession();
     if (session.role === 'admin') {
@@ -387,6 +415,9 @@ export class ArchiveApi {
   async createDocument(payload) {
     if (this.mode === 'server') {
       return fetchJson(joinApi(this.base, '/api/admin/documents'), { method: 'POST', body: payload });
+    }
+    if (this.mode === 'remote') {
+      throw new ApiError('请使用 Decap 审核后台新建档案。', { code: 'USE_DECAP' });
     }
     const session = this.requireLocalAdmin();
     const db = this.readLocalDb();
@@ -436,6 +467,9 @@ export class ArchiveApi {
         body: payload,
       });
     }
+    if (this.mode === 'remote') {
+      throw new ApiError('请使用 Decap 审核后台修改档案。', { code: 'USE_DECAP' });
+    }
     const session = this.requireLocalAdmin();
     const db = this.readLocalDb();
     const doc = db.documents.find((item) => item.id === documentId);
@@ -475,6 +509,9 @@ export class ArchiveApi {
         body: { action, note },
       });
     }
+    if (this.mode === 'remote') {
+      throw new ApiError('请使用 Decap 审核后台修改档案状态。', { code: 'USE_DECAP' });
+    }
     const session = this.requireLocalAdmin();
     if (!['approve', 'reject'].includes(action)) {
       throw new ApiError('未知的审核操作。', { code: 'INVALID_ACTION' });
@@ -508,6 +545,9 @@ export class ArchiveApi {
       return fetchJson(joinApi(this.base, `/api/admin/documents/${encodeURIComponent(documentId)}`), {
         method: 'DELETE',
       });
+    }
+    if (this.mode === 'remote') {
+      throw new ApiError('请使用 Decap 审核后台删除档案。', { code: 'USE_DECAP' });
     }
     this.requireLocalAdmin();
     const db = this.readLocalDb();

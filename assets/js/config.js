@@ -13,6 +13,7 @@ export const CONFIG = Object.freeze({
   visitorIdKey: 'uwd.visitor.id.v1',
   localDbKey: 'uwd.local.archive.v1',
   seedUrl: './assets/data/seed.json',
+  archiveUrl: 'https://submit.uwdstation.ccwu.cc/archive',
   // These hashes only power the offline/static demo. Real deployments
   // authenticate against the Node API; credentials never reach the browser
   // in server mode. Add or replace local demo accounts here.
