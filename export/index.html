@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>导出本地档案 · UWD ARCHIVE</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080b12; --panel:#111823; --line:#2b3443; --text:#e7e2d6; --muted:#98a2b3; --gold:#c7a96b; --blue:#8fa9c8; --green:#8ad6a8; --red:#d98d8d; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(1000px 500px at 50% -10%, #16202d, #080b12 65%); color:var(--text); font-family:"Noto Serif SC","Songti SC",serif; line-height:1.7; }
+    .wrap { max-width:860px; margin:0 auto; padding:42px 20px 70px; }
+    .kicker { font:12px/1.6 ui-monospace,Consolas,monospace; letter-spacing:.18em; color:var(--gold); }
+    h1 { margin:8px 0 8px; font-size:28px; }
+    p { color:var(--muted); }
+    .card { background:linear-gradient(180deg,#141b26,#0f141d); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    button { background:var(--gold); color:#14100a; border:0; border-radius:9px; padding:11px 20px; font:700 14px/1.4 inherit; cursor:pointer; }
+    button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .stat { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
+    .stat div { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#0b1017; }
+    .stat strong { display:block; font-size:24px; color:var(--gold); }
+    @media (max-width:640px) { .stat { grid-template-columns:1fr; } }
+    ul { margin:8px 0; padding-left:20px; }
+    li { margin:4px 0; }
+    code { color:var(--gold); }
+    .ok { color:var(--green); }
+    .warn { color:var(--red); }
+    .small { font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">UWD ARCHIVE NODE 01 · LOCAL EXPORT</div>
+    <h1>导出本地档案</h1>
+    <p>这个页面只读取<strong>当前浏览器</strong>的 <code>localStorage</code>，不会上传任何数据。请在<strong>你实际编辑过文章的那台浏览器/那个域名</strong>打开它。</p>
+
+    <div class="card">
+      <div id="status">正在检查当前浏览器的本地档案……</div>
+      <div id="summary" hidden>
+        <div class="stat">
+          <div><span>本地档案</span><strong id="local-count">0</strong></div>
+          <div><span>相对 seed 新增</span><strong id="added-count">0</strong></div>
+          <div><span>相对 seed 删除/变更</span><strong id="changed-count">0</strong></div>
+        </div>
+        <div id="diff"></div>
+        <div class="row" style="margin-top:18px">
+          <button id="download" type="button">下载本地档案 JSON</button>
+          <button id="copy" type="button" class="secondary">复制到剪贴板</button>
+        </div>
+        <p class="small">把这个 JSON 文件发给助手，就能精确合并你新增/删除/修改过的文章。文件名会自动带上时间。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="small">打不开或没有数据？说明编辑不是在当前域名/浏览器完成的。可以在编辑时使用的浏览器按 F12 → Console 运行：</p>
+      <p><code>copy(localStorage.getItem('uwd.local.archive.v1'))</code></p>
+      <p class="small">或运行下载命令：</p>
+      <p><code>const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem('uwd.local.archive.v1')],{type:'application/json'}));a.download='uwd-local-archive.json';a.click()</code></p>
+      <p><a href="/" style="color:var(--blue)">← 返回档案库</a></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const KEY = 'uwd.local.archive.v1';
+      const status = document.getElementById('status');
+      const summary = document.getElementById('summary');
+      const localCount = document.getElementById('local-count');
+      const addedCount = document.getElementById('added-count');
+      const changedCount = document.getElementById('changed-count');
+      const diff = document.getElementById('diff');
+      let raw = '';
+
+      function text(value) {
+        return String(value ?? '').replace(/\s+/g, ' ').trim();
+      }
+
+      function makeList(title, items) {
+        if (!items.length) return '';
+        const list = items.slice(0, 80).map((item) => `<li>${item}</li>`).join('');
+        const more = items.length > 80 ? `<li>……另有 ${items.length - 80} 项</li>` : '';
+        return `<p><strong>${title}</strong></p><ul>${list}${more}</ul>`;
+      }
+
+      async function run() {
+        raw = localStorage.getItem(KEY) || '';
+        if (!raw) {
+          status.innerHTML = '<span class="warn">当前浏览器没有找到本地档案数据（<code>uwd.local.archive.v1</code>）。</span>这意味着你的编辑可能是在另一个浏览器、另一个域名，或者无痕窗口中完成的。';
+          return;
+        }
+        let local;
+        try {
+          local = JSON.parse(raw);
+        } catch {
+          status.innerHTML = '<span class="warn">本地档案 JSON 解析失败。</span>';
+          return;
+        }
+        if (!Array.isArray(local.documents)) {
+          status.innerHTML = '<span class="warn">本地档案结构不正确。</span>';
+          return;
+        }
+        let seed = { documents: [] };
+        try {
+          seed = await fetch('/assets/data/seed.json', { cache: 'no-store' }).then((response) => response.json());
+        } catch {
+          /* 对比失败也允许导出 */
+        }
+        const localDocs = local.documents;
+        const seedDocs = Array.isArray(seed.documents) ? seed.documents : [];
+        const seedMap = new Map(seedDocs.map((doc) => [doc.id, doc]));
+        const localMap = new Map(localDocs.map((doc) => [doc.id, doc]));
+        const added = localDocs.filter((doc) => !seedMap.has(doc.id));
+        const deleted = seedDocs.filter((doc) => !localMap.has(doc.id));
+        const changed = localDocs.filter((doc) => {
+          const before = seedMap.get(doc.id);
+          if (!before) return false;
+          return ['title', 'category', 'status', 'summary', 'body', 'author', 'tags', 'classification']
+            .some((field) => JSON.stringify(before[field]) !== JSON.stringify(doc[field]));
+        });
+
+        status.innerHTML = '<span class="ok">已找到当前浏览器的本地档案。</span>';
+        summary.hidden = false;
+        localCount.textContent = String(localDocs.length);
+        addedCount.textContent = String(added.length);
+        changedCount.textContent = String(deleted.length + changed.length);
+        diff.innerHTML = [
+          makeList('新增的文章（本地有、seed 没有）', added.map((doc) => `${doc.id} · ${doc.title}`)),
+          makeList('删除的文章（seed 有、本地没有）', deleted.map((doc) => `${doc.id} · ${doc.title}`)),
+          makeList('修改过的文章', changed.map((doc) => `${doc.id} · ${doc.title}（状态：${doc.status}）`))
+        ].join('') || '<p>没有发现相对 seed 的差异。</p>';
+
+        const filename = `uwd-local-archive-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+        document.getElementById('download').addEventListener('click', () => {
+          const blob = new Blob([raw], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = filename;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+        });
+        document.getElementById('copy').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(raw);
+            document.getElementById('copy').textContent = '已复制';
+          } catch {
+            document.getElementById('copy').textContent = '复制失败，请用下载';
+          }
+        });
+      }
+
+      run();
+    })();
+  </script>
+</body>
+</html>
