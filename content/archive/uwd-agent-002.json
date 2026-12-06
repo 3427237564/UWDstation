@@ -1,0 +1,29 @@
+{
+  "id": "uwd-agent-002",
+  "code": "UWD-251",
+  "title": "星河",
+  "category": "agents",
+  "summary": "所属神明未探明 · 干涉强度不明",
+  "classification": "绝密",
+  "status": "published",
+  "protected": false,
+  "featured": true,
+  "author": "守夜执行局",
+  "tags": [
+    "代行者",
+    "神明代行者",
+    "星河",
+    "未探明"
+  ],
+  "createdAt": "2026-12-06T05:19:43.879Z",
+  "updatedAt": "2026-12-06T05:19:43.879Z",
+  "publishedAt": "2026-12-06T05:19:43.879Z",
+  "reviewNote": "",
+  "reviewedBy": "守夜执行局",
+  "reviewedAt": "2026-12-06T05:19:43.879Z",
+  "likes": 0,
+  "likedBy": [],
+  "order": 11,
+  "submittedBy": null,
+  "body": "代号「星河」的代行者，所属神明尚未被探明，档案中的一切都停留在推测层面。其投影完整，干涉强度：不明。联盟只能确认：那些被称作“星河”的梦境痕迹，并非自然形成。"
+}
