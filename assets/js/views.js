@@ -878,8 +878,8 @@ export function renderAdmin(state, tab = 'review') {
     <section class="decap-bridge">
       <div class="decap-bridge-copy">
         <p class="eyebrow">SHARED REVIEW · DECAP CMS</p>
-        <h2>共享投稿审核</h2>
-        <p>访客在 <strong>/submit/</strong> 提交的记述会写入 GitHub 的 <code>content/submissions</code>。在 Decap 审核后台里修改内容、填写审核备注，并把状态改为「已发布」，所有访客都能在投稿页看到。</p>
+        <h2>共享内容审核</h2>
+        <p>主站档案在 <code>content/archive</code>，访客投稿在 <code>content/submissions</code>。打开 Decap 后选择「档案库」或「访客投稿」，保存后会提交 GitHub，所有访客刷新后看到同一份内容。</p>
       </div>
       <div class="decap-bridge-actions">
         <a class="button primary" href="/admin/" target="_blank" rel="noopener">打开 Decap 审核后台</a>
